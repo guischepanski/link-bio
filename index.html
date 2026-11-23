@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guilherme Schepanski | Consultoria Imobiliária</title>
+<meta name="description" content="Fale comigo no WhatsApp, conheça o lançamento Parnaso Residence ou venda seu imóvel.">
+<meta name="theme-color" content="#16211a">
+<link rel="icon" href="perfil.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-900: #16211a;
+    --green-800: #1c2a21;
+    --green-700: #263829;
+    --cream: #f4f0e8;
+    --paper: #faf8f4;
+    --ink: #1d211e;
+    --ink-3: #7b7f78;
+    --gold: #c49a6c;
+    --gold-2: #d8b48a;
+    --display: "Italiana", "Cormorant Garamond", Georgia, serif;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --sans: "Manrope", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--cream);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 56px 22px;
+    background: var(--green-900) url("fundo.webp") center / cover no-repeat fixed;
+    position: relative;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(22,33,26,.45) 0%, rgba(22,33,26,.72) 45%, rgba(22,33,26,.94) 100%);
+    z-index: 0;
+  }
+  main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    animation: subir .8s ease-out both;
+  }
+  .avatar {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    padding: 3px;
+    background: linear-gradient(135deg, var(--gold-2), var(--gold) 50%, #8f6a43);
+    box-shadow: 0 12px 34px rgba(0,0,0,.45);
+  }
+  .avatar img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 2px solid var(--green-900);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 1.6rem;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+    text-shadow: 0 2px 14px rgba(0,0,0,.45);
+  }
+  .divisor {
+    width: 46px; height: 1px;
+    background: var(--gold);
+    margin: 14px auto 12px;
+  }
+  .sub {
+    font-weight: 400;
+    font-size: .68rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+  .links {
+    margin-top: 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    text-align: left;
+    color: var(--ink);
+    background: rgba(250,248,244,.94);
+    border: 1px solid rgba(217,210,198,.6);
+    box-shadow: 0 10px 26px rgba(0,0,0,.28);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn:hover, .btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(0,0,0,.38);
+    background: var(--paper);
+    outline: none;
+  }
+  .btn .icone {
+    flex: 0 0 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+  }
+  .btn .icone svg { width: 20px; height: 20px; }
+  .btn .txt { flex: 1; }
+  .btn strong {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.12rem;
+    letter-spacing: .3px;
+    line-height: 1.2;
+  }
+  .btn small {
+    display: block;
+    font-size: .74rem;
+    letter-spacing: .4px;
+    color: var(--ink-3);
+    margin-top: 3px;
+  }
+  .btn .seta { color: var(--gold); font-size: 1.3rem; font-weight: 300; }
+
+  .destaque {
+    background: linear-gradient(135deg, var(--green-700), var(--green-900));
+    color: var(--cream);
+    border: 1px solid rgba(196,154,108,.55);
+  }
+  .destaque:hover, .destaque:focus-visible { background: linear-gradient(135deg, #2c4130, var(--green-800)); }
+  .destaque small { color: rgba(244,240,232,.7); }
+  .selo {
+    position: absolute;
+    top: -9px; right: 16px;
+    background: var(--gold);
+    color: var(--green-900);
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  footer {
+    margin-top: 40px;
+    font-size: .68rem;
+    letter-spacing: 2px;
+    color: rgba(244,240,232,.6);
+  }
+  footer a { color: inherit; text-decoration: none; }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (max-width: 480px) {
+    body { background-attachment: scroll; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar"><img src="perfil.jpg" alt="Foto de Guilherme Schepanski"></div>
+  <h1>Guilherme Schepanski</h1>
+  <div class="divisor"></div>
+  <p class="sub">Consultoria Imobiliária</p>
+
+  <nav class="links">
+    <a class="btn whats" href="https://wa.me/5547989003751" target="_blank" rel="noopener">
+      <span class="icone">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.57.94.95-3.48-.22-.36a9.43 9.43 0 1 1 7.99 4.42zm8.02-17.45A11.29 11.29 0 0 0 12.04.75C5.8.75.72 5.83.72 12.07c0 2 .52 3.94 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.77 1.47h.01c6.24 0 11.32-5.08 11.32-11.32 0-3.02-1.18-5.87-3.31-8z"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Fale comigo no WhatsApp</strong>
+        <small>Atendimento personalizado</small>
+      </span>
+      <span class="seta">›</span>
+    </a>
+
+    <a class="btn destaque" href="https://parnaso.guilhermeschepanski.com.br/#topo" target="_blank" rel="noopener">
+      <span class="selo">Lançamento</span>
+      <span class="icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Parnaso Residence - Lançamento</strong>
+        <small>Conheça o novo empreendimento</small>
+      </span>
+      <span class="seta">›</span>
+    </a>
+
+    <a class="btn vender" href="https://wa.me/5547989003751" target="_blank" rel="noopener">
+      <span class="icone">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15 19 4"/><path d="m18 5 2 2"/><path d="m15 8 2 2"/></svg>
+      </span>
+      <span class="txt">
+        <strong>Quero vender meu imóvel</strong>
+        <small>Avaliação e anúncio do seu imóvel</small>
+      </span>
+      <span class="seta">›</span>
+    </a>
+  </nav>
+
+  <footer><a href="https://www.instagram.com/guilhermeschepanski/" target="_blank" rel="noopener">@guilhermeschepanski</a></footer>
+</main>
+</body>
+</html>
